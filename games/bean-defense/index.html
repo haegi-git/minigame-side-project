@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>콩밭 디펜스 - 심심타임</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫘</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="../../css/lupin.css" />
+  </head>
+  <body>
+    <div id="app" data-mode="title" data-theme="spring">
+      <header class="chrome">
+        <a class="back" href="../../index.html">← 게임 선택</a>
+        <div class="chrome-title">콩밭 디펜스</div>
+        <div class="chrome-actions">
+          <button id="speed" class="icon-btn" type="button">1배속</button>
+          <button id="pause" class="icon-btn" type="button" aria-label="일시정지">❚❚</button>
+          <button id="mute" class="icon-btn" type="button" aria-label="소리 끄기">🔊</button>
+        </div>
+      </header>
+
+      <div id="hud" class="hidden">
+        <div class="hud-row">
+          <div class="pill life" id="lives-pill"><span>생명</span><b>20</b></div>
+          <div class="pill gold" id="gold-pill"><span>골드</span><b>0</b></div>
+          <div class="pill wave" id="wave-pill"><span>웨이브</span><b>0/13</b></div>
+        </div>
+        <div id="telegraph" aria-live="polite"></div>
+        <button id="call" type="button">다음 웨이브 일찍 부르기</button>
+      </div>
+
+      <div id="playline">
+        <div id="board">
+          <canvas id="view"></canvas>
+          <div id="banner" aria-hidden="true"></div>
+        </div>
+        <section id="sheet" aria-label="건설 메뉴"></section>
+      </div>
+
+      <section id="title" class="overlay">
+        <div class="panel">
+          <p class="kicker">심심타임</p>
+          <h1>콩밭 디펜스</h1>
+          <p class="lead">진딧물, 달팽이, 까마귀, 두더지가 콩 창고로 행진합니다. 패드를 골라 콩 타워를 심고, 갑옷 딱정벌레가 오기 전에 밭을 지키세요.</p>
+          <ul class="howto">
+            <li>패드를 누르면 아래 메뉴가 열려요. 키보드 <b>1~5</b>로도 심습니다.</li>
+            <li>까마귀는 하늘을 날아요. <b>해바라기콩</b>이 대공이고, 완두 3단도 하늘을 봅니다.</li>
+            <li>두더지는 땅속으로 들어가면 잠시 맞출 수 없어요.</li>
+            <li><b>스페이스</b>로 다음 웨이브를 일찍 부르면 보너스 골드. <b>U</b> 강화, <b>X</b> 판매, <b>F</b> 조준.</li>
+          </ul>
+          <button id="btn-stages" type="button">스테이지 선택</button>
+        </div>
+      </section>
+
+      <section id="stages" class="overlay hidden">
+        <div class="panel wide">
+          <p class="kicker">밭을 고르세요</p>
+          <h2>스테이지</h2>
+          <div id="stage-list"></div>
+          <button id="btn-title" type="button" class="ghost">처음으로</button>
+        </div>
+      </section>
+
+      <section id="paused" class="overlay hidden">
+        <div class="panel slim">
+          <p class="kicker">일시정지</p>
+          <h2>밭이 숨을 골랐어요</h2>
+          <p class="lead">시간은 멈춰 있어요. 골드는 늘어나지 않습니다.</p>
+          <div class="actions">
+            <button id="btn-resume" type="button">이어서 지키기</button>
+            <button id="btn-giveup" type="button" class="ghost">스테이지 선택</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result" class="overlay hidden">
+        <div class="panel">
+          <p class="kicker" id="res-kicker">결과</p>
+          <div id="res-stars" class="big-stars"></div>
+          <h2 id="res-title">클리어</h2>
+          <p class="score-xl"><span>남은 생명</span> <b id="res-lives">0</b></p>
+          <ul id="res-stats"></ul>
+          <div class="actions">
+            <button id="btn-retry" type="button">다시 하기</button>
+            <button id="btn-next" type="button">다음 밭</button>
+            <button id="btn-back" type="button" class="ghost">스테이지 선택</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="./sim.js"></script>
+    <script src="./game.js"></script>
+    <script src="../../js/lupin.js" defer></script>
+  </body>
+</html>

@@ -2,7 +2,8 @@
   "name": "simsim-time",
   "private": true,
   "scripts": {
-    "test:chef": "node tests/playtest-bean-chef.mjs"
+    "test:chef": "node tests/playtest-bean-chef.mjs",
+    "test:defense": "node tests/playtest-bean-defense.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.65.1"
